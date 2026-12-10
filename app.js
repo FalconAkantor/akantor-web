@@ -5,65 +5,14 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const wait = (ms) => new Promise((r) => setTimeout(r, RM ? 0 : ms));
   const esc = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // Cuando un elemento entra en pantalla (una vez)
   const onSeen = (el, fn, threshold = 0.25) => {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { io.disconnect(); fn(el); }
     }), { threshold });
     io.observe(el);
   };
-
-  const countTo = (el, to, dur = 1400, es = false) => {
-    const fmt = (n) => (es ? n.toLocaleString("es-ES") : String(n));
-    if (RM || to === 0) { el.textContent = fmt(to); return; }
-    const from = +el.textContent || 0, t0 = performance.now();
-    const tick = (t) => {
-      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmt(Math.round(from + (to - from) * e));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  /* ---------- Carga ---------- */
-  const word = $(".word");
-  $$(".word span").forEach((s, i) => s.style.setProperty("--i", i));
-  const start = () => {
-    document.body.classList.remove("is-loading");
-    document.body.classList.add("is-ready");
-    word.classList.add("is-in");
-    setTimeout(() => word.classList.add("is-live"), RM ? 0 : 1900);
-  };
-  const loader = $(".loader");
-  if (RM || !loader) { loader && loader.remove(); start(); }
-  else {
-    document.body.classList.add("is-loading");
-    const n = $(".loader__n"), t0 = performance.now(), dur = 1500;
-    const tick = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
-      n.textContent = String(Math.round(100 * (1 - Math.pow(1 - p, 3)))).padStart(3, "0");
-      if (p < 1) return requestAnimationFrame(tick);
-      loader.classList.add("is-done"); start();
-      setTimeout(() => loader.remove(), 1200);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  /* ---------- Letras del logotipo que reaccionan al ratón ---------- */
-  if (FINE && !RM) {
-    const letters = $$(".word span");
-    $(".hero").addEventListener("pointermove", (e) => {
-      if (!word.classList.contains("is-live")) return;
-      letters.forEach((l) => {
-        const r = l.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2);
-        const f = Math.max(0, 1 - Math.abs(dx) / 320);
-        l.style.setProperty("--ty", `${-f * f * 0.14}em`);
-      });
-    });
-    $(".hero").addEventListener("pointerleave", () => letters.forEach((l) => l.style.setProperty("--ty", "0")));
-  }
 
   /* ---------- Títulos palabra a palabra ---------- */
   $$(".split").forEach((el) => {
@@ -79,22 +28,47 @@
           w.append(s); frag.append(w);
         });
         n.replaceWith(frag);
-      } else if (n.nodeType === 1) walk(n);
+      } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
     });
     walk(el);
     onSeen(el, () => el.classList.add("is-in"), 0.2);
   });
 
-  /* ---------- Revelado escalonado y contadores ---------- */
+  /* ---------- Revelado escalonado ---------- */
   const groups = new Map();
   $$(".reveal").forEach((el) => {
-    const k = el.parentElement, n = groups.get(k) || 0; groups.set(k, n + 1);
+    const k = el.parentElement; const n = groups.get(k) || 0; groups.set(k, n + 1);
     el.style.setProperty("--d", `${Math.min(n, 6) * 0.08}s`);
     onSeen(el, () => el.classList.add("is-in"), 0.12);
   });
-  $$("[data-count]").forEach((el) => onSeen(el, () => countTo(el, +el.dataset.count), 0.5));
 
-  /* ---------- Palabras que rotan ---------- */
+  /* ---------- Contadores ---------- */
+  const fmt = (n, es) => es ? n.toLocaleString("es-ES") : String(n);
+  $$("[data-count]").forEach((el) => onSeen(el, () => {
+    const to = +el.dataset.count, es = el.dataset.fmt === "es";
+    if (RM || to === 0) { el.textContent = fmt(to, es); return; }
+    const t0 = performance.now(), dur = 1600;
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(Math.round(to * e), es);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, 0.5));
+
+  const countTo = (el, to, dur = 900) => {
+    const from = +el.textContent || 0;
+    if (RM) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  /* ---------- Palabras que rotan letra a letra ---------- */
   const rot = $(".rotator__words");
   if (rot) {
     const words = rot.dataset.words.split("|");
@@ -102,167 +76,192 @@
     const show = (w) => { rot.innerHTML = [...w].map((c, i) => `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join(""); };
     show(words[0]);
     if (!RM) setInterval(async () => {
-      rot.classList.add("out"); await wait(400); rot.classList.remove("out");
+      rot.classList.add("out"); await wait(420); rot.classList.remove("out");
       k = (k + 1) % words.length; show(words[k]);
     }, 2600);
   }
 
-  /* ---------- Chat de DM que se escribe solo ---------- */
-  const SCRIPT = [
-    ["lead", "holaa! cuánto cuesta la asesoría? 😅"],
-    ["ia", "¡Hola Lucía! Te lo cuento encantada 😊"],
-    ["ia", "Antes, para recomendarte la que mejor te encaja: ¿qué te gustaría conseguir?"],
-    ["audio", "0:14"],
-    ["ia", "¡Ganar fuerza y coger rutina, me encanta! 💪 ¿Lo buscas online o presencial?"],
-    ["lead", "online, pero siempre acabo dejándolo", 45],
-    ["ia", "Te entiendo, pasa muchísimo. Mira cómo es el seguimiento, que es justo lo que lo evita 👇"],
-    ["file", "Cómo trabajamos.pdf"],
-    ["lead", "me encaja! podemos hablar?", 82],
-    ["ia", "¡Claro! ¿Te va mejor el jueves a las 18:00 o el viernes a las 10:30?"],
-    ["lead", "jueves 🙌"],
-    ["sys", "Cita en tu calendario · aviso en tu móvil"],
-  ];
-  const scoreEl = $("[data-score]");
+  /* ---------- Chats de DM que se escriben solos ---------- */
+  const ficha = {
+    score: $("[data-score]"), meter: $("[data-meter]"), fases: $$("[data-fases] li"),
+    set(s) {
+      if (s.fase) {
+        const idx = this.fases.findIndex((li) => li.dataset.f === s.fase);
+        this.fases.forEach((li, i) => { li.classList.toggle("now", i === idx); li.classList.toggle("done", i < idx); });
+      }
+      if (s.score != null) {
+        countTo(this.score, s.score);
+        this.meter.style.transform = `scaleX(${s.score / 100})`;
+        this.score.classList.toggle("is-hot", s.score >= 75);
+      }
+      if (s.crit) Object.entries(s.crit).forEach(([c, v]) => {
+        const row = $(`[data-c="${c}"]`); row.querySelector("dd").textContent = v; row.classList.add("got");
+      });
+    },
+    reset() { this.set({ fase: "nuevo", score: 0 }); $$(".criterios div").forEach((r) => { r.classList.remove("got"); r.querySelector("dd").textContent = "?"; }); },
+  };
+
+  const SCRIPTS = {
+    hero: [
+      ["lead", "holaa! cuánto cuesta la asesoría? 😅"],
+      ["ia", "¡Hola Lucía! Te lo cuento encantada 😊"],
+      ["ia", "Antes, para recomendarte la que mejor te encaja: ¿qué te gustaría conseguir?"],
+      ["audio", "0:14"],
+      ["sys", "Nota de voz transcrita en tu equipo"],
+      ["ia", "¡Ganar fuerza y coger rutina, me encanta! 💪 ¿Lo buscas online o presencial?"],
+      ["lead", "online, pero siempre acabo dejándolo"],
+      ["ia", "Te entiendo, pasa muchísimo. Mira cómo es el seguimiento semanal, que es justo lo que lo evita 👇"],
+      ["file", "Cómo trabajamos.pdf"],
+      ["lead", "me encaja! podemos hablar?"],
+      ["ia", "¡Claro! ¿Te va mejor el jueves a las 18:00 o el viernes a las 10:30?"],
+      ["lead", "jueves 🙌"],
+      ["sys-ok", "Cita en tu calendario · aviso a tu Telegram"],
+    ],
+    cualifica: [
+      ["lead", "buenas! vi tu story del reto de 8 semanas", { fase: "conectando", score: 5 }],
+      ["ia", "¡Hola Marcos! Qué bien que te animes 🙌 ¿Qué te gustaría conseguir estas semanas?", { fase: "descubriendo" }],
+      ["lead", "bajar grasa, llevo años estancado", { score: 30, crit: { objetivo: "Perder grasa" } }],
+      ["ia", "Eso lo trabajamos mucho. ¿Lo harías por tu cuenta en el gimnasio o prefieres que te lleve online?", { fase: "cualificando" }],
+      ["lead", "online, voy fatal de tiempo", { score: 48, crit: { modalidad: "Online" } }],
+      ["ia", "Sin problema, se adapta a ti. ¿Qué franjas sueles tener libres?"],
+      ["lead", "por las tardes", { score: 62, crit: { disponibilidad: "Tardes" } }],
+      ["lead", "oye, eres un bot? 😂"],
+      ["ia", "Sí, soy la asistente de IA de Ana y la ayudo con sus clientes 😊 Si prefieres, te escribe ella en cuanto pueda."],
+      ["lead", "jaja vale. y cuánto es? me da que caro", { fase: "objeciones" }],
+      ["ia", "El plan online son 89 €/mes, con revisión cada semana y chat directo con Ana."],
+      ["ia", "Y puedes empezar un mes y ver cómo te sientes, sin permanencia."],
+      ["lead", "vale, me cuadra", { score: 82, fase: "listo", crit: { presupuesto: "Le encaja" } }],
+      ["sys-acc", "🔥 Lead listo · ficha enviada a Telegram"],
+    ],
+  };
+
   const bubble = (body, kind, text) => {
     const el = document.createElement("div");
     if (kind === "lead" || kind === "ia") { el.className = `bub bub--${kind}`; el.textContent = text; }
-    else if (kind === "audio") { el.className = "bub bub--lead bub--audio"; el.innerHTML = `<b>▶</b><span class="bars">${Array.from({ length: 20 }, (_, i) => `<i style="--i:${i};height:${30 + ((i * 37) % 70)}%"></i>`).join("")}</span><small>${esc(text)}</small>`; }
+    else if (kind === "audio") { el.className = "bub bub--lead bub--audio"; el.innerHTML = `<b>▶</b><span class="bars">${Array.from({ length: 22 }, (_, i) => `<i style="--i:${i};height:${30 + ((i * 37) % 70)}%"></i>`).join("")}</span><small>${esc(text)}</small>`; }
     else if (kind === "file") { el.className = "bub bub--ia bub--file"; el.innerHTML = `<span>PDF</span>${esc(text)}`; }
-    else { el.className = "sys"; el.textContent = text; }
+    else if (kind.startsWith("sys")) { el.className = `sys ${kind === "sys-ok" ? "sys--ok" : kind === "sys-acc" ? "sys--acc" : ""}`; el.textContent = text; }
     body.append(el);
-    while (body.children.length > 12) body.firstElementChild.remove();
+    while (body.children.length > 14) body.firstElementChild.remove();
+    return el;
   };
+
   const typing = (body, side) => {
     const el = document.createElement("div");
     el.className = `bub bub--${side} bub--typing`; el.innerHTML = "<span></span><span></span><span></span>";
     body.append(el); return el;
   };
+
   const runChat = async (root) => {
-    const body = $(".phone__body", root);
-    if (RM) { SCRIPT.forEach(([k, t]) => bubble(body, k, t)); scoreEl.textContent = 82; return; }
+    const name = root.dataset.chat, body = $(".phone__body", root), script = SCRIPTS[name];
+    const useFicha = name === "cualifica";
+    if (RM) { // estado final, sin animación
+      script.forEach(([k, t, s]) => { bubble(body, k, t); if (useFicha && s) ficha.set(s); });
+      return;
+    }
     for (;;) {
-      body.innerHTML = ""; scoreEl.textContent = 0;
-      for (const [kind, text, score] of SCRIPT) {
-        const side = kind === "ia" || kind === "file" ? "ia" : kind === "sys" ? null : "lead";
-        if (side) { await wait(side === "lead" ? 500 : 200); const t = typing(body, side); await wait(600 + Math.min(text.length * 16, 1300)); t.remove(); }
-        else await wait(500);
+      if (useFicha) ficha.reset();
+      body.innerHTML = "";
+      for (const [kind, text, state] of script) {
+        if (kind === "ia" || kind === "file") {
+          const t = typing(body, "ia"); await wait(kind === "file" ? 900 : 700 + Math.min(text.length * 18, 1400)); t.remove();
+        } else if (kind === "lead" || kind === "audio") {
+          await wait(500);
+          const t = typing(body, "lead"); await wait(600 + Math.min(text.length * 14, 900)); t.remove();
+        } else await wait(500);
         bubble(body, kind, text);
-        if (score) countTo(scoreEl, score, 900);
-        await wait(450);
+        if (useFicha && state) ficha.set(state);
+        await wait(kind.startsWith("sys") ? 900 : 450);
       }
-      await wait(4500);
+      await wait(5000);
     }
   };
-  const chat = $("[data-chat]");
-  if (chat) onSeen(chat, runChat, 0.3);
+  $$("[data-chat]").forEach((el) => onSeen(el, runChat, 0.35));
 
-  /* ---------- Vídeo promocional (PC o móvil), si existe ---------- */
-  const video = $(".reel__video");
-  if (video) {
-    const src = matchMedia("(max-width: 900px)").matches ? video.dataset.movil : video.dataset.pc;
-    if (src) {
-      video.src = src; video.hidden = false; $(".reel__demo").hidden = true;
-      onSeen(video, () => video.play().catch(() => {}), 0.3);
-      const snd = $(".reel__sound");
-      snd.hidden = false;
-      snd.addEventListener("click", () => {
-        video.muted = !video.muted;
-        if (!video.muted) { video.currentTime = 0; video.play().catch(() => {}); }
-        snd.textContent = video.muted ? "Activar sonido" : "Silenciar";
-        snd.setAttribute("aria-pressed", String(!video.muted));
-      });
+  /* ---------- Telegram: botones que se pulsan solos ---------- */
+  const tg = $("[data-tg]");
+  if (tg) onSeen(tg, async () => {
+    tg.classList.add("is-in");
+    await wait(900); $("[data-btn=enviar]", tg).classList.add("tap");
+    await wait(600); countTo($("[data-tgscore]", tg), 82, 1100);
+    await wait(1700); $("[data-btn=si]", tg).classList.add("tap");
+  }, 0.4);
+
+  /* ---------- Terminal: la receta se escribe sola ---------- */
+  const RECETA = [
+    ["c", "# Receta · Dirección fija con Tailscale Funnel\n\n"],
+    ["k", "REGLAS\n"],
+    ["", "- Un paso cada vez. Explícame cada comando.\n- Pídeme permiso antes de usar sudo, instalar, borrar o reiniciar.\n- Nunca veas ni escribas mis contraseñas, claves o tokens: los pego yo.\n\n"],
+    ["k", "OBJETIVO\n"],
+    ["", "Que Instagram encuentre mi setter en una dirección fija, sin abrir puertos.\n\n"],
+    ["k", "PASOS\n"],
+    ["", "1. Instalar Tailscale y ejecutar tailscale up.\n2. Abrir Funnel SOLO en el puerto del webhook. La consola nunca sale a internet.\n3. Comprobar desde fuera → "],
+    ["g", "✓ responde\n"],
+  ];
+  const term = $("[data-term]");
+  if (term) onSeen(term, async () => {
+    const code = $("code", term);
+    for (const [cls, txt] of RECETA) {
+      const span = document.createElement("span"); if (cls) span.className = cls; code.append(span);
+      if (RM) { span.textContent = txt; continue; }
+      for (const ch of txt) { span.textContent += ch; await new Promise((r) => setTimeout(r, ch === "\n" ? 90 : 14)); }
     }
-  }
+    await wait(500);
+    const b = $(".term__copy", term); b.classList.add("copied"); b.textContent = "Copiada ✓";
+  }, 0.35);
 
-  /* ---------- Manifiesto: palabras que se encienden con el scroll ---------- */
-  const fill = $("[data-fill]");
-  let fillWords = [];
-  if (fill) {
-    fill.innerHTML = fill.textContent.trim().split(/\s+/).map((w) => `<span class="mw${/AKANTOR|momento|cerrar/.test(w) ? " is-key" : ""}">${esc(w)}</span>`).join(" ");
-    fillWords = $$(".mw", fill);
-  }
-  const updateFill = () => {
-    if (!fillWords.length) return;
-    const r = fill.getBoundingClientRect();
-    const p = RM ? 1 : clamp((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35), 0, 1);
-    const n = Math.round(p * fillWords.length);
-    fillWords.forEach((w, i) => { w.classList.toggle("on", i < n); w.classList.toggle("hot", i < n && w.classList.contains("is-key")); });
-  };
+  /* ---------- Pasos del asistente que se completan ---------- */
+  const steps = $(".steps");
+  if (steps) onSeen(steps, async () => {
+    for (const li of $$("li", steps)) { await wait(260); li.classList.add("on"); }
+  }, 0.3);
 
-  /* ---------- Showreel que crece al hacer scroll ---------- */
-  const frame = $(".reel__frame");
-  const updateReel = () => {
-    if (!frame || RM) return;
-    const r = frame.parentElement.getBoundingClientRect();
-    const p = clamp(1 - (r.top - innerHeight * 0.1) / (innerHeight * 0.7), 0, 1);
-    frame.style.setProperty("--rs", (0.86 + 0.14 * p).toFixed(4));
-    frame.style.setProperty("--rr", `${(28 * (1 - p)).toFixed(1)}px`);
-  };
-
-  /* ---------- Tablero arrastrable con inercia ---------- */
-  const view = $("[data-board]");
-  if (view) {
-    const plane = $(".board__plane", view);
-    let x = 0, y = 0, vx = 0, vy = 0, drag = false, lx = 0, ly = 0, touched = false, t0 = performance.now();
-    const bounds = () => ({ minX: view.clientWidth - plane.offsetWidth, minY: Math.min(0, view.clientHeight - plane.offsetHeight) });
-    const set = () => { const b = bounds(); x = clamp(x, b.minX, 0); y = clamp(y, b.minY, 0); plane.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
-    const center = () => { const b = bounds(); x = b.minX * 0.18; y = b.minY * 0.3; set(); };
-    center(); addEventListener("resize", center);
-    view.addEventListener("pointerdown", (e) => {
-      drag = true; touched = true; lx = e.clientX; ly = e.clientY; vx = vy = 0;
-      view.classList.add("is-drag"); view.setPointerCapture(e.pointerId);
-    });
-    view.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      const dx = e.clientX - lx, dy = e.pointerType === "touch" ? 0 : e.clientY - ly;
-      lx = e.clientX; ly = e.clientY; x += dx; y += dy; vx = dx; vy = dy; set();
-    });
-    const end = () => { drag = false; view.classList.remove("is-drag"); };
-    view.addEventListener("pointerup", end); view.addEventListener("pointercancel", end);
-    let visible = false;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(view);
-    const loop = (t) => {
-      if (visible && !drag && !RM) {
-        if (Math.abs(vx) + Math.abs(vy) > 0.1) { x += vx; y += vy; vx *= 0.94; vy *= 0.94; set(); }
-        else if (!touched) { x -= 0.35; if (x <= bounds().minX) x = 0; set(); } // deriva sola hasta que alguien la toca
-      }
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
-
-  /* ---------- Cursor propio + botones magnéticos ---------- */
-  if (FINE && !RM) {
-    document.documentElement.classList.add("has-cursor");
-    const cur = $(".cursor");
-    let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-    addEventListener("pointermove", (e) => {
-      tx = e.clientX; ty = e.clientY;
-      cur.classList.toggle("is-drag", !!e.target.closest("[data-board]"));
-      cur.classList.toggle("is-link", !!e.target.closest("a, button, .bigl__list li, .word span"));
-    });
-    const follow = () => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(follow); };
-    follow();
+  /* ---------- Microinteracciones ---------- */
+  if (!RM && matchMedia("(hover: hover)").matches) {
     $$(".magnet").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
-        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px, ${(e.clientY - r.top - r.height / 2) * 0.4}px)`;
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
       });
       el.addEventListener("pointerleave", () => { el.style.transform = ""; });
     });
+    $$(".tile").forEach((el) => el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }));
   }
 
-  /* ---------- Cabecera y progreso ---------- */
-  const top = $("#top"), bar = $(".progress span");
+  /* ---------- Vídeo de presentación: versión PC o móvil, con botón de sonido ---------- */
+  const video = $(".reel__video");
+  if (video) {
+    video.src = matchMedia("(max-width: 900px)").matches ? video.dataset.movil : video.dataset.pc;
+    onSeen(video, () => video.play().catch(() => {}), 0.3);
+    const snd = $(".reel__sound");
+    snd.addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (!video.muted) { video.currentTime = 0; video.play().catch(() => {}); }
+      snd.textContent = video.muted ? "🔊 Activar sonido" : "Silenciar";
+      snd.setAttribute("aria-pressed", String(!video.muted));
+    });
+  }
+
+  /* ---------- Cabecera, progreso, parallax y sección activa ---------- */
+  const top = $("#top"), bar = $(".progress span"), grid = $(".hero__grid");
   let lastY = 0, ticking = false;
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty("--p", h > 0 ? y / h : 0);
     top.classList.toggle("is-scrolled", y > 20);
     top.classList.toggle("is-hidden", y > lastY && y > 400);
-    updateReel(); updateFill();
+    if (grid && !RM) grid.style.setProperty("--py", `${y * 0.3}px`);
     lastY = y; ticking = false;
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+  const links = $$(".nav a");
+  const secIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${e.target.id}`));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("main > section[id]").forEach((s) => secIO.observe(s));
 })();
