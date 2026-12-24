@@ -1,370 +1,311 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Qué es capaz de hacer AKANTOR</title>
-<meta name="description" content="AKANTOR: un setter con IA que contesta los DMs de Instagram de tu negocio 24/7, con tu tono. Cualifica, resuelve objeciones, agenda llamadas y aprende de ti. Instalado en tu propio equipo.">
-<meta property="og:title" content="Qué es capaz de hacer AKANTOR">
-<meta property="og:description" content="Un setter con IA para los DMs de Instagram, instalado en el equipo de tu negocio y con tu propia IA.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akantor / Setter. Duerme a gusto.</title>
+<meta name="description" content="Una IA que contesta tu Instagram y tu WhatsApp como lo harías tú: resuelve dudas, da tus precios, pone citas y te avisa. Instalada en tu negocio y sin cuota por contacto.">
+<meta name="author" content="Akantor">
+<meta name="theme-color" content="#ff5841">
+<meta property="og:title" content="Akantor / Setter. Duerme a gusto.">
+<meta property="og:description" content="Te escriben a las tres de la mañana. A las ocho ya tienes la cita puesta. En Instagram y en WhatsApp.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#202020">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23202020'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23FF5841'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/inter-tight-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script>/* ?motion fuerza las animaciones aunque el sistema pida menos movimiento */var d=document.documentElement;d.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]motion/.test(location.search))d.classList.add("rm");</script>
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://falconakantor.github.io/akantor-web/">
+<meta property="og:image" content="https://falconakantor.github.io/akantor-web/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = "js"</script>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="progress" aria-hidden="true"><span></span></div>
+<a class="saltar" href="#contenido">Ir al contenido</a>
 
-<header class="top" id="top">
-  <a class="logo" href="#inicio" aria-label="AKANTOR, inicio"><i></i>AKANTOR</a>
-  <nav class="nav" aria-label="Secciones">
-    <a href="#video">Vídeo</a>
-    <a href="#conversa">Conversa</a>
-    <a href="#capacidades">Capacidades</a>
-    <a href="#tuyo">Es tuyo</a>
-    <a href="#instalar">Instalación</a>
-  </nav>
-  <a class="pill pill--accent magnet" href="#video">Ver el vídeo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M2 28 12.6 4h6.2L8.2 28z"/><path d="M17.1 14.9 20.4 7.4 30 28h-6.6z"/><path d="M12.4 21.6h6.4V28h-6.4z"/></symbol>
+  <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 4h15v15h-4V10.8L5.8 21 3 18.2 13.2 8H5z"/></symbol>
+  <symbol id="si" viewBox="0 0 24 24"><path d="M3 12.6 9.2 19 21 6.4 18.2 3.7 9.2 13.4 5.7 9.9z"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><path d="M5.3 2.5 12 9.2l6.7-6.7 2.8 2.8L14.8 12l6.7 6.7-2.8 2.8L12 14.8l-6.7 6.7-2.8-2.8L9.2 12 2.5 5.3z"/></symbol>
+</svg>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Akantor / Setter, al principio"><svg aria-hidden="true"><use href="#logo"/></svg><span>Akantor / Setter</span></a>
+  <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#whatsapp">WhatsApp</a><a href="#nubi">Nubi</a><a href="#calcula">Calcula</a><a class="fijo" href="#video">Vídeo</a></nav>
 </header>
 
 <main id="contenido">
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="inicio">
-  <div class="hero__grid" aria-hidden="true"></div>
-  <div class="hero__copy">
-    <p class="label reveal"><i class="sq"></i>Setter con IA · DMs de Instagram · 24/7</p>
-    <h1 class="display split">Qué es capaz<br>de hacer <span class="acc">AKANTOR</span><span class="dim">.</span></h1>
-    <p class="rotator reveal" aria-live="off">
-      <span class="rotator__fixed">Tu IA</span>
-      <span class="rotator__words" data-words="contesta en segundos.|cualifica a cada lead.|resuelve objeciones.|agenda llamadas.|escucha audios.|aprende de ti."></span>
-    </p>
-    <p class="lead reveal">Atiende los mensajes de Instagram de tu negocio con tu tono, cualifica a cada persona con tus criterios y te avisa cuando está lista para comprar. Instalado en tu propio equipo y con tu propia IA.</p>
-    <div class="hero__cta reveal">
-      <a class="pill pill--accent magnet" href="#video">▶ Ver el vídeo</a>
-      <a class="pill pill--ghost magnet" href="#capacidades">Todo lo que hace ↓</a>
-    </div>
+<!-- PORTADA -->
+<section class="portada" id="inicio">
+  <div class="pTit co">
+    <h1><span class="lin"><span>Akantor</span></span> <span class="lin"><span>/ Setter</span></span></h1>
+    <p class="pSub">Contesta, vende y pone citas por ti. Aquí mandas tú.</p>
   </div>
-
-  <div class="phone reveal" data-chat="hero" aria-label="Conversación de ejemplo en Instagram">
-    <div class="phone__bar">
-      <span class="phone__avatar">L</span>
-      <span><b>lucia.entrena</b><small>Conversación de ejemplo</small></span>
-      <span class="phone__live"><i></i>IA</span>
-    </div>
-    <div class="phone__body" role="log"></div>
-    <div class="phone__input"><span>Mensaje…</span></div>
+  <div class="pFig gr">
+    <canvas id="figuras" aria-hidden="true"></canvas>
+    <p class="mono fig" aria-hidden="true">Fig. <span id="figN">01</span> <span id="figT">Tus mensajes</span></p>
+    <button class="parar" id="parar" type="button">Parar movimiento</button>
   </div>
-</section>
-
-<!-- ============ MARQUESINA ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Responde 24/7</span><i></i><span>Con tu tono</span><i></i><span>Cualifica</span><i></i><span>Objeciones</span><i></i><span>Audios y fotos</span><i></i><span>PDF, vídeos y testimonios</span><i></i><span>Calendly</span><i></i><span>Calendario del iPhone</span><i></i><span>Comentario → DM</span><i></i><span>Leads fríos</span><i></i><span>Telegram</span><i></i><span>Aprende con tu permiso</span><i></i>
-    <span>Responde 24/7</span><i></i><span>Con tu tono</span><i></i><span>Cualifica</span><i></i><span>Objeciones</span><i></i><span>Audios y fotos</span><i></i><span>PDF, vídeos y testimonios</span><i></i><span>Calendly</span><i></i><span>Calendario del iPhone</span><i></i><span>Comentario → DM</span><i></i><span>Leads fríos</span><i></i><span>Telegram</span><i></i><span>Aprende con tu permiso</span><i></i>
-  </div>
-</div>
-
-<!-- ============ VÍDEO ============ -->
-<section class="sec reel" id="video" aria-label="Vídeo de presentación">
-  <header class="sec__head">
-    <p class="label reveal">00 / En 30 segundos</p>
-    <h2 class="h2 split">Míralo. <span class="dim">Con sonido.</span></h2>
-  </header>
-  <div class="reel__frame reveal">
-    <video class="reel__video" muted playsinline loop preload="none" data-pc="videos/akantor-pc.mp4?v=alvaro" data-movil="videos/akantor-movil.mp4?v=alvaro"></video>
-    <button class="reel__sound" type="button" aria-pressed="false">🔊 Activar sonido</button>
-  </div>
-</section>
-
-<!-- ============ CIFRAS ============ -->
-<section class="stats" aria-label="En cifras">
-  <div class="stat reveal"><span class="stat__n"><b data-count="24">0</b>/7</span><span class="label">Contesta a cualquier hora</span></div>
-  <div class="stat reveal"><span class="stat__n"><b data-count="0">0</b> €</span><span class="label">De cuota por mensaje</span></div>
-  <div class="stat reveal"><span class="stat__n"><b data-count="11">0</b></span><span class="label">Plantillas de sector para empezar</span></div>
-  <div class="stat reveal"><span class="stat__n"><b data-count="9">0</b></span><span class="label">Pasos guiados de instalación</span></div>
-</section>
-
-<!-- ============ 01 CONVERSA ============ -->
-<section class="sec" id="conversa">
-  <header class="sec__head">
-    <p class="label reveal">01 / Conversa</p>
-    <h2 class="h2 split">Habla como tú. <span class="dim">Vende como tú.</span></h2>
-    <p class="body reveal">Conecta, descubre qué necesita la persona, la cualifica con los criterios de tu negocio y resuelve sus objeciones con tus respuestas. La puntuación la calcula la app con los pesos de tu perfil, no la IA a ojo.</p>
-  </header>
-
-  <div class="convo">
-    <div class="phone phone--wide reveal" data-chat="cualifica" aria-label="Conversación de ejemplo: cualificación">
-      <div class="phone__bar">
-        <span class="phone__avatar">M</span>
-        <span><b>marcos_92</b><small>Conversación de ejemplo</small></span>
-        <span class="phone__live"><i></i>IA</span>
-      </div>
-      <div class="phone__body" role="log"></div>
-    </div>
-
-    <aside class="ficha reveal" aria-label="Ficha del lead que se va rellenando">
-      <p class="label">Ficha del lead · se rellena sola</p>
-      <div class="ficha__score">
-        <span class="ficha__num" data-score>0</span><span class="ficha__max">/100</span>
-      </div>
-      <div class="meter"><span data-meter></span></div>
-      <ol class="fases" data-fases>
-        <li data-f="nuevo">Nuevo</li>
-        <li data-f="conectando">Conectando</li>
-        <li data-f="descubriendo">Descubriendo</li>
-        <li data-f="cualificando">Cualificando</li>
-        <li data-f="objeciones">Objeciones</li>
-        <li data-f="listo">Listo</li>
+  <div class="pLat">
+    <div class="gr c1"><p>Una IA que contesta tu Instagram y tu WhatsApp como lo harías tú. De día y de noche.</p></div>
+    <div class="ch c2">
+      <h2>Lo que hace por ti</h2>
+      <ol class="mono lista">
+        <li>Contesta al momento</li><li>Da tus precios</li><li>Resuelve dudas</li><li>Oye audios</li><li>Mira fotos</li><li>Pone citas</li><li>Manda tus archivos</li><li>Recupera a quien se enfría</li><li>Te avisa</li><li>Aprende de ti</li>
       </ol>
-      <dl class="criterios">
-        <div data-c="objetivo"><dt>Objetivo</dt><dd>?</dd></div>
-        <div data-c="modalidad"><dt>Modalidad</dt><dd>?</dd></div>
-        <div data-c="disponibilidad"><dt>Disponibilidad</dt><dd>?</dd></div>
-        <div data-c="presupuesto"><dt>Presupuesto</dt><dd>?</dd></div>
-      </dl>
-      <p class="micro">Los criterios y sus pesos los defines tú en la entrevista. Estos son de un ejemplo.</p>
-    </aside>
+      <div class="mono apuntes" id="apuntes" aria-hidden="true"></div>
+      <p class="mono peque">Datos ficticios</p>
+    </div>
+    <a class="co c3" href="#gancho"><svg aria-hidden="true"><use href="#flecha"/></svg><span>Mira por qué la hice</span></a>
   </div>
 </section>
 
-<!-- ============ 02 CAPACIDADES (BENTO) ============ -->
-<section class="sec" id="capacidades">
-  <header class="sec__head">
-    <p class="label reveal">02 / Capacidades</p>
-    <h2 class="h2 split">Todo lo que hace <span class="dim">mientras tú trabajas.</span></h2>
-  </header>
-
-  <div class="bento">
-    <article class="tile tile--accent tile--big reveal">
-      <span class="label">01.</span>
-      <h3>Responde DMs de Instagram 24/7, con tu tono</h3>
-      <p>Aprende cómo escribes de tus mensajes reales, de unas situaciones de ejemplo y de cada corrección. Contesta en segundos, con un retardo natural para que no parezca un robot.</p>
-      <div class="typing-demo" aria-hidden="true"><span></span><span></span><span></span></div>
-    </article>
-    <article class="tile reveal">
-      <span class="label">02.</span>
-      <h3>Cualifica y resuelve objeciones</h3>
-      <p>Con tus preguntas, tus pesos y tus respuestas a «es caro», «me lo pienso» o «no tengo tiempo».</p>
-    </article>
-    <article class="tile reveal">
-      <span class="label">03.</span>
-      <h3>Escucha audios y ve fotos</h3>
-      <p>Las notas de voz se pasan a texto en tu propio equipo. Las fotos las mira antes de responder.</p>
-      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </article>
-    <article class="tile tile--grey reveal">
-      <span class="label">04.</span>
-      <h3>Manda recursos en el momento justo</h3>
-      <p>Un PDF, un vídeo, un audio tuyo o un testimonio real. Tú le dices cuándo usarlo; la IA lo manda cuando toca.</p>
-    </article>
-    <article class="tile reveal">
-      <span class="label">05.</span>
-      <h3>Agenda llamadas en huecos reales</h3>
-      <p>Mira tu calendario antes de ofrecer cita y la apunta en él: calendario del iPhone (iCloud) o Google Calendar. O manda tu Calendly y sabe quién ha reservado.</p>
-    </article>
-    <article class="tile reveal">
-      <span class="label">06.</span>
-      <h3>De comentario a DM</h3>
-      <p>Alguien comenta «info» en tu publicación y le llega un mensaje privado al momento. Después, la IA sigue la conversación.</p>
-    </article>
-    <article class="tile reveal">
-      <span class="label">07.</span>
-      <h3>Leads fríos</h3>
-      <p>Quien dejó de contestar no se pierde: lista, resumen semanal por Telegram y una idea de nota de voz para reabrir la conversación.</p>
-    </article>
-    <article class="tile tile--grey reveal">
-      <span class="label">08.</span>
-      <h3>Estadísticas que dicen dónde está el dinero</h3>
-      <p>Cuánto te ha traído cada reel, anuncio o story, por qué se pierden los que no compran y qué respuestas venden más.</p>
-    </article>
-    <article class="tile reveal">
-      <span class="label">09.</span>
-      <h3>Avisos y borradores por Telegram</h3>
-      <p>Lead listo, dudas, citas y «tu día» cada mañana. En modo borrador apruebas, editas o descartas cada respuesta con un botón.</p>
-    </article>
-    <article class="tile tile--accent reveal">
-      <span class="label">10.</span>
-      <h3>Aprende de ti. Solo con tu permiso</h3>
-      <p>Si no sabe algo, te lo pregunta. De tus correcciones y respuestas propone lecciones, y nada entra en su perfil hasta que dices que sí.</p>
-    </article>
-    <article class="tile reveal">
-      <span class="label">11.</span>
-      <h3>Pasa a humano a tiempo</h3>
-      <p>Lead listo, tema delicado, frustración, alguien que pide hablar contigo o un posible menor: se calla y te manda la ficha.</p>
-    </article>
-    <article class="tile reveal">
-      <span class="label">12.</span>
-      <h3>Pruébalo antes en el simulador</h3>
-      <p>Chatea con tu setter como si fueras un cliente, sin mandar nada a Instagram, y mira por qué decide cada cosa.</p>
-    </article>
+<!-- DOCE CUOTAS -->
+<section class="escena" id="gancho" data-alto="340" aria-labelledby="gT">
+  <div class="fijo ch">
+    <div class="gCab">
+      <h2 id="gT">Por contestarte los mensajes te piden 497 € al mes.</h2>
+      <p class="gTotal"><span class="mono">En un año son</span><b><span id="gNum">5.964</span> €</b></p>
+    </div>
+    <div class="cuotas">
+      <p class="gana">Pues no me daba la gana.</p>
+      <div class="meses" id="meses" aria-hidden="true"></div>
+    </div>
+    <p class="mono nota">497 € al mes es el precio que publica Skalex en su web. Consultado el 23 de diciembre de 2026.</p>
   </div>
 </section>
 
-<!-- ============ 03 TELEGRAM ============ -->
-<section class="sec sec--split" id="telegram">
-  <header class="sec__head">
-    <p class="label reveal">03 / Tú mandas</p>
-    <h2 class="h2 split">Todo llega a tu Telegram. <span class="dim">Decides con un toque.</span></h2>
-    <p class="body reveal">Al principio, cada respuesta te llega antes como borrador. Cuando te fíes, pasas a piloto automático, y lo delicado se sigue reteniendo para ti. Si contestas tú a mano, la IA se calla en esa conversación.</p>
-    <ul class="checks reveal">
-      <li>🔥 Lead listo, con su ficha y su puntuación</li>
-      <li>❓ «Un cliente pregunta esto, ¿qué le contesto?»</li>
-      <li>📅 Cita nueva y la chuleta 15 minutos antes</li>
-      <li>🧠 Lecciones propuestas para aprobar</li>
+<div class="cinta co" aria-hidden="true"><div><span>Instagram / WhatsApp / De día / De noche / Tú mandas / </span><span>Instagram / WhatsApp / De día / De noche / Tú mandas / </span></div></div>
+
+<!-- DE NOCHE -->
+<section class="escena" id="noche" data-alto="620" aria-labelledby="nocT">
+  <div class="fijo ch">
+    <div class="nocIzq">
+      <h2 id="nocT">Te escribe de madrugada. Tú, durmiendo.</h2>
+      <p class="reloj" aria-hidden="true" id="reloj">03:12</p>
+    </div>
+    <div class="charla">
+      <p class="mono chCab"><span>lucia.empieza</span><span>Instagram</span></p>
+      <div class="chCaja"><div class="hilo" id="hilo"></div></div>
+    </div>
+    <ul class="ficha">
+      <li style="--d:.3"><span>Qué busca</span><b>Volver a moverse</b></li>
+      <li style="--d:.43"><span>Cuándo puede</span><b>Por la tarde</b></li>
+      <li style="--d:.57"><span>Va en serio</span><b><i id="nocN">86</i>/100</b></li>
+      <li style="--d:.71"><span>Cita</span><b>Jueves, 18:00</b></li>
     </ul>
-  </header>
-
-  <div class="tg reveal" data-tg aria-label="Avisos de Telegram de ejemplo">
-    <div class="tg__bar"><span class="tg__dot"></span><b>Tu bot de AKANTOR</b><small>ejemplo</small></div>
-    <div class="tg__body">
-      <div class="tg__msg">
-        <p><b>✏️ BORRADOR</b> · @marcos_92</p>
-        <p class="tg__quote">«¿Te va mejor el jueves a las 18:00 o el viernes a las 10:30?»</p>
-        <div class="tg__btns"><span data-btn="enviar">Enviar ✅</span><span>Editar ✏️</span><span>Descartar ❌</span></div>
-      </div>
-      <div class="tg__msg tg__msg--hot">
-        <p><b>🔥 LEAD LISTO</b> · @marcos_92</p>
-        <p>Puntuación <b data-tgscore>0</b>/100 · Origen: respuesta a story</p>
-        <p class="micro">Objetivo: perder grasa · Modalidad: online · Disponibilidad: tardes</p>
-        <p class="micro">⏰ Ventana de Instagram abierta</p>
-        <div class="tg__btns"><span>Abrir chat</span><span>Lo cojo yo ✅</span><span>Devolver a la IA 🤖</span></div>
-      </div>
-      <div class="tg__msg">
-        <p><b>🧠 PROPUESTA</b></p>
-        <p>«No des el precio sin preguntar antes el objetivo.» ¿Lo guardo?</p>
-        <div class="tg__btns"><span data-btn="si">Sí</span><span>No</span></div>
-      </div>
+    <div class="dia co">
+      <p class="diaH" aria-hidden="true" id="diaH">08:00</p>
+      <p class="diaT">Te levantas y la cita ya está puesta.</p>
+      <p class="mono nota">Conversación de ejemplo, con datos ficticios.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 04 COMENTARIO → DM + AGENDA ============ -->
-<section class="sec" id="flujo">
-  <header class="sec__head">
-    <p class="label reveal">04 / Del comentario a la cita</p>
-    <h2 class="h2 split">Un comentario. <span class="dim">Un DM. Una llamada en tu calendario.</span></h2>
-  </header>
+<!-- CÓMO FUNCIONA -->
+<section class="escena lado" id="como" data-alto="700" aria-label="Cómo funciona, en cinco pasos">
+  <div class="fijo"><div class="tren" id="tren">
 
-  <div class="flow">
-    <div class="flow__step reveal">
-      <span class="label">A · Captación</span>
-      <div class="post">
-        <div class="post__img" aria-hidden="true"><span>Tu publicación</span></div>
-        <p class="post__c"><b>ana.mov</b> info 🙌</p>
+    <article class="vagon gr">
+      <div class="vTxt"><p class="num" aria-hidden="true">1</p><h2>Le enseñas una vez.</h2><p>Te hace una entrevista, como a cualquier comercial nuevo. Se queda con tus precios, tus respuestas y tu manera de escribir.</p></div>
+      <div class="vVis orden" aria-hidden="true" id="orden"></div>
+    </article>
+
+    <article class="vagon co">
+      <div class="vTxt"><p class="num" aria-hidden="true">2</p><h2>Oye audios. Mira fotos.</h2><p>Nadie se queda sin respuesta por mandar una nota de voz.</p></div>
+      <div class="vVis apunta" aria-hidden="true">
+        <div class="voz"><div class="onda" id="onda"></div><p>«¿Tenéis hueco el viernes por la tarde?»</p></div>
+        <div class="hecho h1"><span>Entendido</span><b>Viernes tarde</b></div>
+        <div class="foto"><canvas data-fig="Tu pastelería"></canvas><i class="haz"></i></div>
+        <div class="hecho h2"><span>En la foto</span><b>Tarta de dos pisos</b></div>
       </div>
-      <p>Quien comenta tu palabra clave recibe un mensaje privado al momento, con un máximo de mensajes por hora que eliges tú.</p>
-    </div>
-    <div class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 80 24"><path d="M0 12h74M66 4l8 8-8 8"/></svg></div>
-    <div class="flow__step reveal">
-      <span class="label">B · Conversación</span>
-      <div class="mini-chat">
-        <p class="b b--me">¡Hola Ana! Te paso la guía 📄</p>
-        <p class="b b--file">📄 guia.pdf</p>
-        <p class="b b--them">gracias!! y cómo funciona?</p>
+    </article>
+
+    <article class="vagon ch">
+      <div class="vTxt"><p class="num" aria-hidden="true">3</p><h2>Sabe quién va en serio.</h2><p>Pregunta lo que preguntarías tú y le pone nota a cada persona. La nota la calcula la app con tus reglas, no la IA a ojo.</p></div>
+      <div class="vVis nota3" aria-hidden="true">
+        <b class="grande"><span id="n3">86</span><small>/100</small></b>
+        <ul class="barras"><li style="--w:.95;--i:0"><span>Qué necesita</span></li><li style="--w:.8;--i:1"><span>Para cuándo</span></li><li style="--w:.7;--i:2"><span>Presupuesto</span></li><li style="--w:1;--i:3"><span>Zona</span></li></ul>
       </div>
-      <p>La IA sigue la conversación, manda tus recursos cuando tocan y cualifica.</p>
-    </div>
-    <div class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 80 24"><path d="M0 12h74M66 4l8 8-8 8"/></svg></div>
-    <div class="flow__step reveal">
-      <span class="label">C · Cita</span>
-      <div class="cal" aria-hidden="true">
-        <div class="cal__head"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span></div>
-        <div class="cal__grid">
-          <i class="busy"></i><i></i><i class="busy"></i><i></i><i></i>
-          <i></i><i class="busy"></i><i></i><i class="new"></i><i class="busy"></i>
-          <i class="busy"></i><i></i><i></i><i class="busy"></i><i></i>
-        </div>
+    </article>
+
+    <article class="vagon hu">
+      <div class="vTxt"><p class="num" aria-hidden="true">4</p><h2>Le da cita en tu calendario.</h2><p>Mira tus huecos de verdad, ofrece dos y apunta el que elija. También si usas Calendly.</p></div>
+      <div class="vVis semana" aria-hidden="true" id="semana"></div>
+    </article>
+
+    <article class="vagon co">
+      <div class="vTxt"><p class="num" aria-hidden="true">5</p><h2>Y te lo cuenta.</h2><p>Te llega a Telegram con la ficha hecha. Con un botón lo coges tú, y ella se calla.</p></div>
+      <div class="vVis aviso" aria-hidden="true">
+        <div class="avCab mono"><span>Telegram</span><span>Ahora</span></div>
+        <div class="avCar"><p class="mono">Cliente listo</p><b>Lucía, 86 de 100</b><p>Quiere volver a moverse. Puede por la tarde. Cita el jueves a las 18:00.</p><div class="avBot"><span class="b1">Lo cojo yo</span><span>Que siga la IA</span></div></div>
+        <div class="avCar duda"><p class="mono">Una duda</p><b>«¿Hacéis factura?»</b><p>No lo sé. ¿Qué le digo? Si quieres, lo guardo para la próxima.</p></div>
       </div>
-      <p>Ofrece solo huecos libres de tu calendario y apunta la cita. O manda tu Calendly y te avisa cuando reserva.</p>
-    </div>
-  </div>
+    </article>
+
+  </div></div>
 </section>
 
-<!-- ============ 05 ES TUYO ============ -->
-<section class="sec sec--ink" id="tuyo">
-  <header class="sec__head">
-    <p class="label reveal">05 / Es tuyo</p>
-    <h2 class="h2 split">En tu equipo. <span class="dim">Con tu IA. Sin cuota por mensaje.</span></h2>
-    <p class="body reveal">AKANTOR se instala en un equipo de tu negocio que esté siempre encendido: un mini PC o un PC normal. Tus conversaciones se quedan en tu casa o en tu local, y cada negocio conecta su propia IA.</p>
-  </header>
-
-  <div class="compare">
-    <div class="compare__col compare__col--us reveal">
-      <span class="label">AKANTOR</span>
-      <p class="compare__big"><b data-count="0">0</b> €<small> por mensaje</small></p>
-      <p class="micro">Usas tu IA: lo que cueste depende de tu plan o tu clave, no de AKANTOR.</p>
-      <ul class="ok">
-        <li>Funciona con la IA que elijas: tu plan, tu clave o un proveedor compatible</li>
-        <li>Las notas de voz se transcriben en tu equipo</li>
-        <li>Tus conversaciones no salen hacia AKANTOR. Tu app solo nos manda lo necesario para la licencia y las actualizaciones (huella del equipo, versión y resultado de actualización) y un resumen de uso en números para saber si funciona y ayudarte. Ves exactamente qué se envía y puedes apagarlo; nunca van mensajes, nombres de tus clientes, importes ni claves. Esos mensajes de licencia pasan cifrados por Discord y las actualizaciones se descargan por un túnel de Cloudflare: los dos ven la dirección IP del equipo</li>
-        <li>Ves en la consola cuánto usa de tu plan, en porcentaje</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 06 INSTALACIÓN ============ -->
-<section class="sec" id="instalar">
-  <header class="sec__head">
-    <p class="label reveal">06 / Instalación</p>
-    <h2 class="h2 split">Instalación guiada. <span class="dim">Paso a paso.</span></h2>
-    <p class="body reveal">Un asistente te lleva de la mano, con una comprobación en verde en cada paso. Y si te atascas, te ayudamos a dejarlo funcionando.</p>
-  </header>
-
-  <div class="install">
-
-    <ol class="steps reveal">
-      <li><span>01</span>Idioma, país y zona horaria</li>
-      <li><span>02</span>Contraseña de la consola</li>
-      <li><span>03</span>Conectar tu propia IA</li>
-      <li><span>04</span>Tu bot de Telegram</li>
-      <li><span>05</span>Dirección fija</li>
-      <li><span>06</span>Meta e Instagram</li>
-      <li><span>07</span>Entrevista: enseña tu negocio</li>
-      <li><span>08</span>Simulador</li>
-      <li><span>09</span>Activar en modo borrador</li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 07 PRINCIPIOS ============ -->
-<section class="sec" id="principios">
-  <header class="sec__head">
-    <p class="label reveal">07 / Con cabeza</p>
-    <h2 class="h2 split">Lo que AKANTOR <span class="dim">no hace nunca.</span></h2>
-  </header>
-  <ul class="never">
-    <li class="reveal"><span>01.</span>Inventar testimonios u opiniones</li>
-    <li class="reveal"><span>02.</span>Prometer resultados</li>
-    <li class="reveal"><span>03.</span>Aprender algo sin tu aprobación</li>
-    <li class="reveal"><span>04.</span>Mandar enlaces que no estén en tu lista</li>
-    <li class="reveal"><span>05.</span>Dar un precio que no sea el tuyo</li>
-    <li class="reveal"><span>06.</span>Escribir fuera de la ventana de 24 h de Instagram</li>
-    <li class="reveal"><span>07.</span>Negar que es una IA si se lo preguntan</li>
-    <li class="reveal"><span>08.</span>Vender a quien parece menor de edad</li>
+<!-- Y ADEMÁS -->
+<section class="ademas" aria-labelledby="adT">
+  <h2 class="ch" id="adT">Y esto también lo hace.</h2>
+  <ul>
+    <li class="gr"><canvas data-fig="Tu anuncio" aria-hidden="true"></canvas><h3>Comentan y les escribe</h3><p>Alguien pone «info» en tu publicación y le llega tu mensaje al momento.</p></li>
+    <li class="hu"><canvas data-fig="Tu QR" aria-hidden="true"></canvas><h3>Un QR en tu puerta</h3><p>Lo escanean, se abre tu WhatsApp y sabes de dónde vino cada uno.</p></li>
+    <li class="co"><canvas data-fig="Tu despertador" aria-hidden="true"></canvas><h3>Recupera a los que se enfrían</h3><p>Escribe a quien se quedó a medias. Una o dos veces, y nunca tras un no.</p></li>
+    <li class="gr"><canvas data-fig="Tus reels" aria-hidden="true"></canvas><h3>Manda lo tuyo en su momento</h3><p>Tu catálogo, tu vídeo o tus reseñas, justo cuando hacen falta.</p></li>
+    <li class="co"><canvas data-fig="Tu agencia de viajes" aria-hidden="true"></canvas><h3>Contesta en su idioma</h3><p>Te escriben en inglés y contesta en inglés. A ti te lo cuenta en español.</p></li>
+    <li class="gr"><canvas data-fig="Tu venta" aria-hidden="true"></canvas><h3>Te dice lo que has ganado</h3><p>Ventas, citas y de dónde salió cada una. Sin hojas de cálculo.</p></li>
+    <li class="hu"><canvas data-fig="Tu academia" aria-hidden="true"></canvas><h3>Aprende de ti</h3><p>Corriges una respuesta una vez y te pregunta si la guarda para siempre.</p></li>
+    <li class="gr"><canvas data-fig="Tus mensajes" aria-hidden="true"></canvas><h3>Se prueba sin riesgo</h3><p>Habla con ella antes de encenderla. No sale ningún mensaje.</p></li>
   </ul>
 </section>
 
-<!-- ============ CIERRE ============ -->
-<section class="outro">
-  <p class="label reveal"><i class="sq"></i>AKANTOR</p>
-  <h2 class="display split">Tus DMs, <span class="acc">atendidos.</span><br><span class="dim">Tú, a lo tuyo.</span></h2>
-  <p class="body reveal">¿Quieres verlo con tu negocio? Pídele una demo a quien te ha enviado esta página.</p>
-  <a class="pill pill--accent pill--big magnet reveal" href="#inicio">Volver arriba ↑</a>
+<!-- INSTAGRAM Y WHATSAPP -->
+<section class="dos" id="whatsapp" aria-labelledby="dosT">
+  <div class="dCab ch">
+    <h2 id="dosT">Un cerebro. Dos maneras de hablar.</h2>
+    <div class="dMando">
+      <div class="conmuta" role="group" aria-label="Cómo quieres que hable">
+        <button type="button" data-modo="igual" aria-pressed="false">Igual en los dos</button>
+        <button type="button" data-modo="distinto" aria-pressed="true">Distinto en cada uno</button>
+      </div>
+      <p id="dosP" aria-live="polite">En Instagram, cercana y a trocitos. En WhatsApp, al grano y en uno o dos mensajes.</p>
+    </div>
+  </div>
+  <div class="dNeg gr">
+    <p class="mono">Prueba con tu negocio</p>
+    <canvas id="dosFig" aria-hidden="true"></canvas>
+    <div class="dLista" id="dosNeg" role="group" aria-label="Tipos de negocio"></div>
+  </div>
+  <div class="dLado co"><h3>Instagram</h3><div class="dHilo" id="dIG"></div></div>
+  <div class="dLado ve"><h3>WhatsApp</h3><div class="dHilo" id="dWA"></div></div>
+  <p class="dPie ch">Los precios, los límites y la agenda son siempre los mismos en los dos sitios.</p>
 </section>
 
+<!-- DOS FORMAS DE CONECTAR WHATSAPP -->
+<section class="cartas" aria-labelledby="caT">
+  <h2 class="hu" id="caT">Dos formas de conectar tu WhatsApp. Con las cartas boca arriba.</h2>
+  <article class="ve">
+    <p class="mono"><span>La oficial de Meta</span><span>Recomendada</span></p>
+    <h3>1.000 respuestas gratis al mes.</h3>
+    <p>Después, menos de 2 céntimos cada una. Se lo pagas a Meta, no a mí.</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#si"/></svg>Es la que autoriza WhatsApp.</li>
+      <li><svg aria-hidden="true"><use href="#si"/></svg>Va con un número aparte para el negocio.</li>
+      <li><svg aria-hidden="true"><use href="#si"/></svg>Ves lo que llevas y te avisa antes de empezar a pagar.</li>
+    </ul>
+  </article>
+  <article class="ch">
+    <p class="mono"><span>La gratis, con un QR</span><span>En pruebas</span></p>
+    <h3>0 €, y con riesgo.</h3>
+    <p>Escaneas un código y usas tu número de siempre. Pero no es oficial, y quiero que lo sepas antes.</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#no"/></svg>WhatsApp puede bloquearte el número, incluso para siempre.</li>
+      <li><svg aria-hidden="true"><use href="#no"/></svg>Si WhatsApp cambia algo, se para hasta que saque la versión nueva.</li>
+      <li><svg aria-hidden="true"><use href="#si"/></svg>Solo habla con quien te escribe antes. Nunca manda publicidad.</li>
+    </ul>
+  </article>
+  <p class="mono nota hu">Tarifa de Meta para España en diciembre de 2026: 0,0166 € por mensaje, sin IVA. Puede cambiar.</p>
+</section>
+
+<!-- NUBI -->
+<section class="bicho gr" id="nubi" aria-labelledby="bT">
+  <div class="bIzq">
+    <h2 id="bT">Este es Nubi. Pregúntale.</h2>
+    <p class="bTxt">Vive dentro de la app. Te explica cada pantalla y te lleva de la mano hasta el botón.</p>
+    <div class="bPreg" role="group" aria-label="Preguntas para Nubi">
+      <button type="button" data-q="precio">¿Se puede inventar un precio?</button>
+      <button type="button" data-q="robot">¿Y si preguntan si es un robot?</button>
+      <button type="button" data-q="yo">¿Y si quiero contestar yo?</button>
+      <button type="button" data-q="conecta">¿Cómo conecto mi WhatsApp?</button>
+      <button type="button" data-q="secreto">¿Cómo estáis hechos?</button>
+    </div>
+  </div>
+  <div class="bDer">
+    <div class="globo" id="globo" aria-live="polite"><b id="gloT">¡Hola!</b><span id="gloS">Toca una pregunta y te contesto.</span></div>
+    <svg class="bi" id="bi" viewBox="12 10 76 76" role="img" aria-label="Nubi, el ayudante de la app"><g class="cu"><path class="hd" d="M79.8 51.9C77.94 77.85 72.87 82.38 47.72 80.58C22.56 78.78 18.19 73.57 20.04 47.62C21.9 21.67 26.97 17.14 52.13 18.94C77.28 20.74 81.65 25.95 79.8 51.9Z"/><g class="ojos"><path class="oj" d="M44.2 50.75C43.76 57.07 43.52 57.56 40.92 57.38C38.32 57.21 38.15 56.69 38.58 50.36C39.02 44.03 39.26 43.55 41.86 43.72C44.46 43.9 44.63 44.42 44.2 50.75Z"/><path class="oj" d="M61.67 49.48C61.57 54.4 61.4 54.79 59.34 54.74C57.29 54.7 57.13 54.3 57.24 49.38C57.35 44.46 57.52 44.07 59.57 44.11C61.63 44.16 61.78 44.55 61.67 49.48Z"/><path class="feliz" d="M35.5 53Q41.4 44.5 47.3 53M53.6 52Q59.5 43.5 65.4 52"/></g><path class="ceja" d="M35 38.5 46.5 42.5M66 37.5 54.5 41.5"/></g></svg>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calcula ch" id="calcula" aria-labelledby="cT">
+  <div class="cTit"><h2 id="cT">¿Y a ti, cuánto se te escapa?</h2><p>Mueve las barras con los números de tu negocio. No se guarda ni se envía nada.</p></div>
+  <form class="cForm" id="calc" onsubmit="return false">
+    <label><span>Te escriben al mes</span><output id="oM"></output><input type="range" id="iM" min="20" max="1000" step="10" value="150"></label>
+    <label><span>Se quedan sin respuesta a tiempo</span><output id="oS"></output><input type="range" id="iS" min="0" max="80" step="5" value="20"></label>
+    <label><span>Te compran, de cada 100 que atiendes</span><output id="oC"></output><input type="range" id="iC" min="1" max="60" step="1" value="10"></label>
+    <label><span>Cada venta te deja</span><output id="oV"></output><input type="range" id="iV" min="10" max="1500" step="10" value="60"></label>
+    <label><span>Mensajes que mandas a cada uno</span><output id="oR"></output><input type="range" id="iR" min="2" max="25" step="1" value="8"></label>
+  </form>
+  <div class="cGraf" aria-hidden="true">
+    <svg id="cSvg" viewBox="0 0 1000 420" preserveAspectRatio="none"><polygon class="aho"/><polyline class="sin"/><polyline class="con"/></svg>
+    <div class="cEje mono"><span>Hoy</span><span id="eFin">Dentro de un año</span></div>
+    <p class="cLey"><span><i class="cua coral"></i>Lo que se te escapa</span><span><i class="cua gris"></i>Un setter de 497 € al mes</span></p>
+  </div>
+  <div class="cRes" id="cRes" aria-live="polite">
+    <div class="hu"><span>Se quedan sin contestar cada mes</span><b id="rP"></b></div>
+    <div class="co"><span>En un año se te escapan</span><b id="rA"></b></div>
+    <div class="ve"><span>Meta te cobraría por el WhatsApp oficial</span><b id="rW"></b></div>
+  </div>
+  <p class="mono nota">Cálculo orientativo con los números que pones tú. No es una promesa de ventas. Lo de Meta: 1.000 mensajes gratis al mes y 0,0166 € cada uno después, sin IVA, si todos te escribieran por WhatsApp desde España.</p>
+</section>
+
+<!-- LECCIONES -->
+<section class="lecc co" id="lecciones" aria-labelledby="lT">
+  <div class="lCab"><h2 id="lT">Si te atascas, hay un vídeo.</h2><p>Una lección corta para cada pantalla, dentro de la app. Nubi te la abre justo en el segundo que necesitas.</p></div>
+  <!-- LECCIONES:INICIO -->
+  <div class="lFila"><div><figure><img src="lecciones/instagram/bienvenida.jpg" alt="Todo de un vistazo" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:57</span>Todo de un vistazo</figcaption></figure><figure><img src="lecciones/instagram/asistente.jpg" alt="El asistente de instalación" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:52</span>El asistente de instalación</figcaption></figure><figure><img src="lecciones/instagram/meta.jpg" alt="Conectar Instagram, paso a paso" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:38</span>Conectar Instagram, paso a paso</figcaption></figure><figure><img src="lecciones/instagram/claude.jpg" alt="Lo técnico, que lo haga Claude" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:50</span>Lo técnico, que lo haga Claude</figcaption></figure><figure><img src="lecciones/instagram/entrevista.jpg" alt="La entrevista: enséñale tu negocio" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:55</span>La entrevista: enséñale tu negocio</figcaption></figure><figure><img src="lecciones/instagram/entrenar.jpg" alt="¿Igual en los dos sitios, o distinto?" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:07</span>¿Igual en los dos sitios, o distinto?</figcaption></figure><figure><img src="lecciones/instagram/perfil.jpg" alt="Lo que sabe tu IA" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:51</span>Lo que sabe tu IA</figcaption></figure><figure><img src="lecciones/instagram/simulador.jpg" alt="El simulador: ponlo a prueba" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:46</span>El simulador: ponlo a prueba</figcaption></figure><figure><img src="lecciones/instagram/lecciones.jpg" alt="Cómo usar las lecciones" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:37</span>Cómo usar las lecciones</figcaption></figure><figure><img src="lecciones/instagram/telegram.jpg" alt="Telegram: tu mando a distancia" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:07</span>Telegram: tu mando a distancia</figcaption></figure><figure><img src="lecciones/instagram/bandeja.jpg" alt="La bandeja: todas tus conversaciones" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:49</span>La bandeja: todas tus conversaciones</figcaption></figure><figure><img src="lecciones/instagram/embudo.jpg" alt="El embudo: tu negocio de un vistazo" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:40</span>El embudo: tu negocio de un vistazo</figcaption></figure><figure><img src="lecciones/instagram/frios.jpg" alt="Leads fríos: dinero parado" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:35</span>Leads fríos: dinero parado</figcaption></figure><figure><img src="lecciones/instagram/audios.jpg" alt="Audios y fotos" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:39</span>Audios y fotos</figcaption></figure></div><div aria-hidden="true"><figure><img src="lecciones/instagram/bienvenida.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:57</span>Todo de un vistazo</figcaption></figure><figure><img src="lecciones/instagram/asistente.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:52</span>El asistente de instalación</figcaption></figure><figure><img src="lecciones/instagram/meta.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:38</span>Conectar Instagram, paso a paso</figcaption></figure><figure><img src="lecciones/instagram/claude.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:50</span>Lo técnico, que lo haga Claude</figcaption></figure><figure><img src="lecciones/instagram/entrevista.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:55</span>La entrevista: enséñale tu negocio</figcaption></figure><figure><img src="lecciones/instagram/entrenar.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:07</span>¿Igual en los dos sitios, o distinto?</figcaption></figure><figure><img src="lecciones/instagram/perfil.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:51</span>Lo que sabe tu IA</figcaption></figure><figure><img src="lecciones/instagram/simulador.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:46</span>El simulador: ponlo a prueba</figcaption></figure><figure><img src="lecciones/instagram/lecciones.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:37</span>Cómo usar las lecciones</figcaption></figure><figure><img src="lecciones/instagram/telegram.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:07</span>Telegram: tu mando a distancia</figcaption></figure><figure><img src="lecciones/instagram/bandeja.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:49</span>La bandeja: todas tus conversaciones</figcaption></figure><figure><img src="lecciones/instagram/embudo.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:40</span>El embudo: tu negocio de un vistazo</figcaption></figure><figure><img src="lecciones/instagram/frios.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:35</span>Leads fríos: dinero parado</figcaption></figure><figure><img src="lecciones/instagram/audios.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:39</span>Audios y fotos</figcaption></figure></div></div>
+  <div class="lFila"><div><figure><img src="lecciones/whatsapp/bienvenida.jpg" alt="Todo de un vistazo" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:58</span>Todo de un vistazo</figcaption></figure><figure><img src="lecciones/whatsapp/asistente.jpg" alt="El asistente de instalación" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:52</span>El asistente de instalación</figcaption></figure><figure><img src="lecciones/whatsapp/elegir.jpg" alt="Dos formas de conectar tu WhatsApp" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:11</span>Dos formas de conectar tu WhatsApp</figcaption></figure><figure><img src="lecciones/whatsapp/oficial.jpg" alt="La conexión oficial, paso a paso" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:29</span>La conexión oficial, paso a paso</figcaption></figure><figure><img src="lecciones/whatsapp/gratis.jpg" alt="La conexión gratis, con un código" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:06</span>La conexión gratis, con un código</figcaption></figure><figure><img src="lecciones/whatsapp/chats.jpg" alt="A quién contesta y a quién no" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:50</span>A quién contesta y a quién no</figcaption></figure><figure><img src="lecciones/whatsapp/claude.jpg" alt="Lo técnico, que lo haga Claude" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:50</span>Lo técnico, que lo haga Claude</figcaption></figure><figure><img src="lecciones/whatsapp/entrevista.jpg" alt="La entrevista: enséñale tu negocio" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:55</span>La entrevista: enséñale tu negocio</figcaption></figure><figure><img src="lecciones/whatsapp/entrenar.jpg" alt="¿Igual en los dos sitios, o distinto?" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:07</span>¿Igual en los dos sitios, o distinto?</figcaption></figure><figure><img src="lecciones/whatsapp/perfil.jpg" alt="Lo que sabe tu IA" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:51</span>Lo que sabe tu IA</figcaption></figure><figure><img src="lecciones/whatsapp/simulador.jpg" alt="El simulador: ponlo a prueba" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:46</span>El simulador: ponlo a prueba</figcaption></figure><figure><img src="lecciones/whatsapp/lecciones.jpg" alt="Cómo usar las lecciones" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:37</span>Cómo usar las lecciones</figcaption></figure><figure><img src="lecciones/whatsapp/telegram.jpg" alt="Telegram: tu mando a distancia" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:15</span>Telegram: tu mando a distancia</figcaption></figure><figure><img src="lecciones/whatsapp/bandeja.jpg" alt="La bandeja: todas tus conversaciones" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:54</span>La bandeja: todas tus conversaciones</figcaption></figure></div><div aria-hidden="true"><figure><img src="lecciones/whatsapp/bienvenida.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:58</span>Todo de un vistazo</figcaption></figure><figure><img src="lecciones/whatsapp/asistente.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:52</span>El asistente de instalación</figcaption></figure><figure><img src="lecciones/whatsapp/elegir.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:11</span>Dos formas de conectar tu WhatsApp</figcaption></figure><figure><img src="lecciones/whatsapp/oficial.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:29</span>La conexión oficial, paso a paso</figcaption></figure><figure><img src="lecciones/whatsapp/gratis.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:06</span>La conexión gratis, con un código</figcaption></figure><figure><img src="lecciones/whatsapp/chats.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:50</span>A quién contesta y a quién no</figcaption></figure><figure><img src="lecciones/whatsapp/claude.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:50</span>Lo técnico, que lo haga Claude</figcaption></figure><figure><img src="lecciones/whatsapp/entrevista.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:55</span>La entrevista: enséñale tu negocio</figcaption></figure><figure><img src="lecciones/whatsapp/entrenar.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:07</span>¿Igual en los dos sitios, o distinto?</figcaption></figure><figure><img src="lecciones/whatsapp/perfil.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:51</span>Lo que sabe tu IA</figcaption></figure><figure><img src="lecciones/whatsapp/simulador.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:46</span>El simulador: ponlo a prueba</figcaption></figure><figure><img src="lecciones/whatsapp/lecciones.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:37</span>Cómo usar las lecciones</figcaption></figure><figure><img src="lecciones/whatsapp/telegram.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">1:15</span>Telegram: tu mando a distancia</figcaption></figure><figure><img src="lecciones/whatsapp/bandeja.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><span class="mono">0:54</span>La bandeja: todas tus conversaciones</figcaption></figure></div></div>
+  <!-- LECCIONES:FIN -->
+</section>
+
+<!-- VÍDEO -->
+<section class="video gr" id="video" aria-labelledby="vT">
+  <h2 id="vT">Míralo en poco más de un minuto.</h2>
+  <video id="peli" controls playsinline preload="none" aria-label="Vídeo de presentación de Akantor / Setter">
+    <track kind="captions" srclang="es" label="Español" src="video/subtitulos.vtt">
+    <a href="video/akantor-setter-pc.mp4">Ver el vídeo</a>
+  </video>
+</section>
+
+<!-- LO QUE NUNCA HACE -->
+<section class="nunca ch" aria-labelledby="nT">
+  <h2 id="nT">Lo que nunca va a hacer.</h2>
+  <ul>
+    <li><b>Inventarse un precio.</b><span>Si no está en tu lista, no sale. Te lo pregunta a ti.</span></li>
+    <li><b>Aprender a escondidas.</b><span>Cada cosa nueva te la propone. Tú dices sí o no.</span></li>
+    <li><b>Perseguir a nadie.</b><span>Si alguien dice que no, no le vuelve a escribir.</span></li>
+    <li><b>Hacerse pasar por persona.</b><span>Si le preguntan si es una IA, dice que sí.</span></li>
+  </ul>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="dudas hu" aria-labelledby="dT">
+  <h2 id="dT">Preguntas normales</h2>
+  <div>
+    <details><summary>¿Cuánto cuesta?</summary><p>Todavía no tiene un precio público: pregúntale a quien te ha enviado esta página. Lo que no tiene es cuota por mensaje ni por contacto. Aparte, cada negocio conecta su propia IA y, si usa el WhatsApp oficial, Meta le cobra lo suyo.</p></details>
+    <details><summary>¿Sirve para mi negocio?</summary><p>Trae plantillas para empezar: entrenadores, clínicas, peluquerías, inmobiliarias, academias, reformas, restaurantes, tiendas y alguna más. Y una en blanco. Lo importante se lo enseñas tú en la entrevista.</p></details>
+    <details><summary>¿Qué necesito para tenerla?</summary><p>Un ordenador que esté siempre encendido en tu negocio: vale un mini PC o un PC normal. Un asistente te guía paso a paso y cada paso se pone en verde cuando está bien. Antes de encenderla, la pruebas en un simulador sin mandar nada a nadie.</p></details>
+    <details><summary>¿Me pueden bloquear la cuenta?</summary><p>En Instagram y en el WhatsApp oficial se conecta por donde Meta permite, y hay que cumplir sus normas como todo el mundo. En la conexión gratis de WhatsApp el riesgo es real: no es oficial y te pueden bloquear el número. Por eso la app te lo explica y te hace aceptarlo antes de conectar.</p></details>
+    <details><summary>¿Dónde están mis conversaciones?</summary><p>En el equipo donde la instalas. No salen hacia AKANTOR. Para contestar, la app usa la IA que tú conectas, que recibe lo que tiene que leer. A nosotros solo nos llega lo necesario para la licencia y las actualizaciones (huella del equipo, versión y resultado de la actualización) y un resumen de uso en números, para saber si funciona y ayudarte. Ves exactamente qué se envía y puedes apagarlo; nunca van mensajes, nombres de tus clientes, importes ni claves. Esos mensajes de licencia pasan cifrados por Discord y las actualizaciones se descargan por un túnel de Cloudflare: los dos ven la dirección IP del equipo.</p></details>
+    <details><summary>¿Las conversaciones que se ven son de alguien?</summary><p>No. Todo lo que sale en esta página y en los vídeos es inventado: personas, precios, negocios y citas.</p></details>
+    <details><summary>¿Cómo está hecha por dentro?</summary><p>Eso me lo guardo. Lo que hace te lo cuento todo; cómo lo hace, no.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final co" aria-labelledby="fT">
+  <h2 id="fT"><span class="lin"><span>Duerme</span></span> <span class="lin"><span>a gusto.</span></span></h2>
+  <div class="fAcc"><p>Ya contesta ella. Compártela con alguien que viva pegado al móvil.</p>
+  <button type="button" class="boton" id="compartir"><span id="compT" aria-live="polite">Compartir</span><svg aria-hidden="true"><use href="#flecha"/></svg></button></div>
+</section>
 </main>
 
-<footer class="foot">
-  <span>AKANTOR · Setter con IA para Instagram</span>
-  <span>Instagram es una marca de Meta.</span>
-</footer>
-
-<script src="app.js" defer></script>
+<footer class="pie ch"><p><svg aria-hidden="true"><use href="#logo"/></svg>Akantor / Setter</p><p class="mono">© 2026 Akantor. Todos los datos son ficticios. Instagram y WhatsApp son marcas de Meta; Telegram, Calendly y Skalex, de sus dueños. Akantor no tiene relación con ellos.</p></footer>
+<script src="movimiento.js" onerror="document.documentElement.className=''"></script>
 </body>
 </html>
