@@ -1,0 +1,13 @@
+Akantor / Setter (página de presentación)
+© 2026 Akantor. Todos los derechos reservados.
+
+Los textos, el diseño, los dibujos, las imágenes, el vídeo y el código de esta página no son de uso libre.
+No se permite copiarlos, modificarlos ni volver a publicarlos sin permiso por escrito.
+
+Material de otras personas, con su propia licencia:
+- Letras Space Grotesk y JetBrains Mono: licencia OFL (textos en la carpeta "fuentes").
+- La cara de Nubi está hecha a partir de blobatar 2.7.0, (c) 2026 Alain, licencia MIT.
+  https://github.com/Alain00/blobatar
+
+Instagram y WhatsApp son marcas de Meta. Telegram, Calendly y Skalex son marcas de sus dueños.
+Akantor no tiene relación con ninguno de ellos.
